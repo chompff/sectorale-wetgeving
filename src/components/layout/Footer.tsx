@@ -68,7 +68,7 @@ const Footer: React.FC = () => {
                 />
               </svg>
               <div className="flex items-center space-x-2">
-                <span className="text-xl font-bold text-gray-900">Tenderforce</span>
+                <span className="text-xl font-bold text-gray-900">Sectorale Wetgeving</span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 border border-orange-200">
                   BETA
                 </span>

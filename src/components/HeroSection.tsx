@@ -35,12 +35,12 @@ const HeroSection: React.FC = () => {
         <div className="relative z-10 flex-1 flex items-center justify-center px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-              De kortste route naar<br /><span className="text-blue-600">een complete aanbesteding</span>
+              Voorkom nalevingsrisico's.<br /><span className="text-blue-600">Check op sectorale wetgeving.</span>
             </h1>
             
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              Automatiseer structuur, inhoud én documentatie met Tenderforce.<br />
-              <strong>Typ hier wat je wilt aanbesteden:</strong>
+              Check op sectorale verplichtingen en rechtmatige uitzonderingen voor uw aanbesteding.<br />
+              <strong>Typ hier wat u wilt aanbesteden:</strong>
             </p>
 
             <div className="mb-8">

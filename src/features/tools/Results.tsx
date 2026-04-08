@@ -131,11 +131,11 @@ const ExpandableInfo: React.FC<ExpandableInfoProps> = ({ title, level, descripti
 
 // TypeOpdrachtExamples component with tabs and copy functionality
 const TypeOpdrachtExamples: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'minimaal' | 'streng'>('minimaal');
+  const [activeTab, setActiveTab] = useState<'basis' | 'ambitieus'>('basis');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const examples = {
-    minimaal: [
+    basis: [
       {
         title: "🪑 Nieuw meubilair",
         text: "Deze opdracht betreft de levering van nieuw kantoormeubilair dat voldoet aan de basisvereisten van de Europese GPP-criteria. De focus ligt op meubels met een acceptabele levensduur, lage emissies van vluchtige organische stoffen, en het gebruik van hout uit duurzaam beheerde bossen (FSC/PEFC)."
@@ -149,18 +149,18 @@ const TypeOpdrachtExamples: React.FC = () => {
         text: "Deze opdracht betreft het ophalen, sorteren en op milieuvriendelijke wijze verwerken van afgeschreven kantoormeubilair. Herbruikbare onderdelen worden apart gehouden en verantwoord afgevoerd."
       }
     ],
-    streng: [
+    ambitieus: [
       {
         title: "🪑 Nieuw meubilair",
-        text: "Deze opdracht betreft de levering van nieuw, duurzaam en circulair kantoormeubilair met een lange levensduur, lage emissies, maximale demonteerbaarheid en een hoog percentage gerecycled materiaal. Leveranciers moeten materiaalpaspoorten aanleveren en hergebruik/vervangbaarheid van onderdelen aantonen. Er wordt gegund op milieu-impact en circulariteit."
+        text: "Deze opdracht betreft de levering van nieuw, duurzaam en circulair kantoormeubilair met een lange levensduur, lage emissies, maximale demonteerbaarheid en een hoog percentage gerecycled materiaal. Leveranciers moeten materiaalpaspoorten aanleveren en hergebruik/vervangbaarheid van onderdelen aantonen. De gunning vindt plaats op basis van milieu-impact en circulariteit."
       },
       {
-        title: "🔄 Refurbished meubilair",
-        text: "Deze opdracht betreft de levering van refurbished meubilair waarbij de opdrachtnemer garanties biedt op duurzaamheid, levensduurverlenging, traceerbaarheid van onderdelen en milieuprestaties. Er gelden eisen voor modulair ontwerp, vervangbaarheid van onderdelen en milieucertificering van gebruikte materialen. Een onderhoudsplan en impactrapportage maken deel uit van de opdracht."
+        title: "🔄 Refurbished meubilair", 
+        text: "Deze opdracht betreft de levering van refurbished meubilair waarbij de opdrachtnemer garanties biedt op duurzaamheid, levensduurverlenging, traceerbaarheid van onderdelen en milieuprestaties. Er gelden eisen voor modulair ontwerp, vervangbaarheid van onderdelen en milieucertificering van gebruikte materialen. Een onderhoudsplan en een impactrapportage maken onderdeel uit van de opdracht."
       },
       {
         title: "♻️ End-of-life verwerking", 
-        text: "Deze opdracht betreft een circulaire verwerkingsopdracht waarbij afgeschreven meubilair maximaal wordt hergebruikt of hoogwaardig wordt gerecycled. De opdrachtnemer moet aantonen hoeveel procent van het meubilair wordt hergebruikt, welke onderdelen worden teruggewonnen, en hoe reststromen worden verwerkt conform GPP-richtlijnen. Terugnameverplichtingen, transparante rapportages en een 'zero waste'-aanpak zijn onderdeel van de eisen."
+        text: "Deze opdracht betreft een circulaire verwerkingsopdracht waarbij afgeschreven meubilair zoveel mogelijk wordt hergebruikt of hoogwaardig gerecycled. De opdrachtnemer moet aantonen hoeveel procent van het meubilair wordt hergebruikt, welke onderdelen worden teruggewonnen, en hoe reststromen worden verwerkt conform GPP-richtlijnen. Terugnameverplichtingen, transparante rapportages en een 'zero waste'-aanpak zijn onderdeel van de eisen."
       }
     ]
   };
@@ -182,24 +182,24 @@ const TypeOpdrachtExamples: React.FC = () => {
       <div className="border-b border-gray-200">
         <div className="flex space-x-8">
           <button 
-            onClick={() => setActiveTab('minimaal')}
+            onClick={() => setActiveTab('basis')}
             className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
-              activeTab === 'minimaal' 
+              activeTab === 'basis' 
                 ? 'border-blue-500 text-blue-600' 
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
-            📋 Minimaal
+            📋 Basis
           </button>
           <button 
-            onClick={() => setActiveTab('streng')}
+            onClick={() => setActiveTab('ambitieus')}
             className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
-              activeTab === 'streng' 
+              activeTab === 'ambitieus' 
                 ? 'border-blue-500 text-blue-600' 
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
-            🎯 Streng
+            🎯 Ambitieus
           </button>
         </div>
       </div>
@@ -233,14 +233,14 @@ const TypeOpdrachtExamples: React.FC = () => {
       
       <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
         <p className="text-xs text-blue-800">
-          {activeTab === 'minimaal' ? (
+          {activeTab === 'basis' ? (
             <>
-              💡 <strong>Tip:</strong> De minimale criteria helpen je te voldoen aan de EED-verplichting. 
+              💡 <strong>Tip:</strong> De basiscriteria helpen je te voldoen aan de EED-verplichting. 
               Kies deze variant als je vooral wilt voldoen aan de Europese regelgeving zonder aanvullende ambities.
             </>
           ) : (
             <>
-              💡 <strong>Tip:</strong> De strenge criteria gaan verder dan de EED-verplichting en helpen je organisatie actief te sturen op circulariteit, CO₂-reductie en innovatie. 
+              💡 <strong>Tip:</strong> De ambitieuze criteria gaan verder dan de EED-verplichting en helpen je organisatie actief te sturen op circulariteit, CO₂-reductie en innovatie. 
               Kies deze variant als je duurzaamheid centraal wilt stellen.
             </>
           )}
@@ -252,20 +252,20 @@ const TypeOpdrachtExamples: React.FC = () => {
 
 // FunctioneleBehoefteExamples component with tabs and copy functionality
 const FunctioneleBehoefteExamples: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'minimaal' | 'streng'>('minimaal');
+  const [activeTab, setActiveTab] = useState<'basis' | 'ambitieus'>('basis');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const examples = {
-    minimaal: [
+    basis: [
       {
         title: "📋 Functionele eisen",
         text: "Deze opdracht betreft de levering van kantoormeubilair dat geschikt is voor dagelijks gebruik en eenvoudig te reinigen is. De meubels moeten voldoen aan de basisvereisten voor ergonomie en gebruikscomfort."
       }
     ],
-    streng: [
+    ambitieus: [
       {
         title: "📋 Functionele eisen",
-        text: "Deze opdracht betreft de levering van modulair kantoormeubilair met een lange gebruiksduur, dat eenvoudig aanpasbaar is aan veranderende behoeften. De meubels moeten ergonomisch ontworpen zijn, gemakkelijk te onderhouden en inzetbaar in circulaire werkconcepten."
+        text: "Deze opdracht betreft de levering van modulair kantoormeubilair met een lange gebruiksduur, dat eenvoudig aanpasbaar is aan veranderende behoeften. De meubels moeten ergonomisch ontworpen zijn, eenvoudig te onderhouden en geschikt voor circulaire werkconcepten."
       }
     ]
   };
@@ -287,24 +287,24 @@ const FunctioneleBehoefteExamples: React.FC = () => {
       <div className="border-b border-gray-200">
         <div className="flex space-x-8">
           <button 
-            onClick={() => setActiveTab('minimaal')}
+            onClick={() => setActiveTab('basis')}
             className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
-              activeTab === 'minimaal' 
+              activeTab === 'basis' 
                 ? 'border-blue-500 text-blue-600' 
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
-            📋 Minimaal
+            📋 Basis
           </button>
           <button 
-            onClick={() => setActiveTab('streng')}
+            onClick={() => setActiveTab('ambitieus')}
             className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
-              activeTab === 'streng' 
+              activeTab === 'ambitieus' 
                 ? 'border-blue-500 text-blue-600' 
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >
-            🎯 Streng
+            🎯 Ambitieus
           </button>
         </div>
       </div>
@@ -338,14 +338,14 @@ const FunctioneleBehoefteExamples: React.FC = () => {
       
       <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
         <p className="text-xs text-blue-800">
-          {activeTab === 'minimaal' ? (
+          {activeTab === 'basis' ? (
             <>
-              💡 <strong>Tip:</strong> De minimale criteria helpen je te voldoen aan de EED-verplichting. 
+              💡 <strong>Tip:</strong> De basiscriteria helpen je te voldoen aan de EED-verplichting. 
               Kies deze variant als je vooral wilt voldoen aan de Europese regelgeving zonder aanvullende ambities.
             </>
           ) : (
             <>
-              💡 <strong>Tip:</strong> De strenge criteria gaan verder dan de EED-verplichting en helpen je organisatie actief te sturen op circulariteit, CO₂-reductie en innovatie. 
+              💡 <strong>Tip:</strong> De ambitieuze criteria gaan verder dan de EED-verplichting en helpen je organisatie actief te sturen op circulariteit, CO₂-reductie en innovatie. 
               Kies deze variant als je duurzaamheid centraal wilt stellen.
             </>
           )}
@@ -357,14 +357,14 @@ const FunctioneleBehoefteExamples: React.FC = () => {
 
 // LevenscyclusbenaderingExamples component with tabs and copy functionality
 const LevenscyclusbenaderingExamples: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'minimaal' | 'streng'>('minimaal');
+  const [activeTab, setActiveTab] = useState<'basis' | 'ambitieus'>('basis');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const examples = {
     minimaal: [
       {
         title: "🔄 Levenscyclus",
-        text: "Bij de beoordeling wordt rekening gehouden met de verwachte levensduur van het meubilair en de mogelijkheid tot eenvoudig onderhoud. Er wordt gekozen voor producten met standaardonderdelen die eenvoudig vervangen kunnen worden."
+        text: "Bij de beoordeling wordt rekening gehouden met de verwachte levensduur van het meubilair en de mogelijkheid tot eenvoudig onderhoud. Er wordt gekozen voor producten met standaardonderdelen die eenvoudig vervangen en onderhouden kunnen worden."
       }
     ],
     streng: [
@@ -1127,7 +1127,7 @@ const ReikwijdteOpdrachtExamples: React.FC = () => {
         <p className="text-xs text-blue-800">
           {activeTab === 'minimaal' ? (
             <>
-              💡 <strong>Tip bij Minimaal:</strong> De minimale criteria helpen je te voldoen aan de EED-verplichting. 
+              💡 <strong>Tip:</strong> De minimale criteria helpen je te voldoen aan de EED-verplichting. 
               Kies deze variant als je vooral wilt voldoen aan de Europese regelgeving zonder aanvullende ambities.
             </>
           ) : (
@@ -1507,7 +1507,7 @@ const Results: React.FC = () => {
       level: "basis",
       description: (
         <>
-          Bij een reguliere aanbesteding voor kantoormeubilair wordt vaak automatisch gekozen voor de levering van nieuw meubilair, zonder expliciet stil te staan bij andere mogelijkheden. De GPP-criteria vragen je om deze keuze bewust te maken aan de hand van duurzaamheidsoverwegingen. GPP onderscheidt drie soorten opdrachten:
+          Bij aanbestedingen voor kantoormeubilair wordt vaak automatisch gekozen voor nieuw meubilair, zonder dat bewust wordt gekeken naar andere duurzame opties. De GPP-criteria vragen je om deze keuze bewust te maken aan de hand van duurzaamheidsoverwegingen. GPP onderscheidt drie soorten opdrachten:
           <br /><br />
           - <strong>Nieuw meubilair:</strong> productie van nieuwe meubels met milieuvriendelijke materialen en processen.<br />
           - <strong>Refurbished meubilair:</strong> bestaande meubels worden opgeknapt, aangepast of opnieuw gestoffeerd.<br />

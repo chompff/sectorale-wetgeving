@@ -6,10 +6,12 @@ import '../../styles/button-overlay.css';
 const Navigation: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [toolsPage, setToolsPage] = useState(0);
   const { isSignedIn } = useUser();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+    setToolsPage(0);
   };
 
   useEffect(() => {
@@ -21,6 +23,27 @@ const Navigation: React.FC = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const sectoraleItems = [
+    { num: 1, href: "/tools/stappenslang", title: "Energie-efficiëntierichtlijn (EU) 2023/1791", sub: "Energie-efficiëntie en besparingsdoelen.", available: true },
+    { num: 2, href: "/tools/aanbestedingsplicht-check", title: "Uitvoeringsverordening (EU) 2025/1178", sub: "Veerkrachtcriteria voor nettonultechnologieën.", available: true },
+    { num: 3, href: "/tools/opdrachtramer", title: "Kaderrichtlijn afvalstoffen (EU) 2008/98", sub: "Circulaire inkoopcriteria en afvalpreventie." },
+    { num: 4, href: "/tools/sectorale-verplichtingencheck", title: "Richtlijn schone voertuigen (EU) 2019/1161", sub: "Minimumpercentages schone voertuigen bij inkoop." },
+    { num: 5, href: "/tools/gemengde-opdracht-kwalificatie", title: "Subsidieverordening (EU) 2022/2560", sub: "Meldingsplicht bij buitenlandse financiële bijdragen." },
+    { num: 6, href: "/tools/gunningsbriefbouwer", title: "Taxonomieverordening (EU) 2020/852", sub: "Duurzaamheidscriteria voor economische activiteiten." },
+    { num: 7, href: "/tools/wezenlijke-wijzigingscheck", title: "Cyberbeveiligingsverordening (EU) 2019/881", sub: "Certificeringskaders voor ICT-producten en -diensten." },
+    { num: 8, href: "/tools/toegankelijkheidsrichtlijn", title: "Toegankelijkheidsrichtlijn (EU) 2019/882", sub: "Toegankelijkheidseisen voor producten en diensten." },
+    { num: 9, href: "/tools/due-diligence-richtlijn", title: "Due diligence-richtlijn (EU) 2024/1760", sub: "Zorgplicht in de waardeketen bij overheidsopdrachten." },
+    { num: 10, href: "/tools/datagovernanceverordening", title: "Datagovernanceverordening (EU) 2022/868", sub: "Hergebruik van beschermde overheidsdata." },
+    { num: 11, href: "/tools/kritieke-grondstoffen", title: "Grondstoffenverordening (EU) 2024/1252", sub: "Strategische grondstofvereisten bij inkoop." },
+    { num: 12, href: "/tools/digitale-marktenverordening", title: "Marktenverordening (EU) 2022/1925", sub: "Interoperabiliteit en poortwachtereisen." },
+    { num: 13, href: "/tools/richtlijn-hernieuwbare-energie", title: "Energierichtlijn (EU) 2018/2001", sub: "Verplichtingen rond duurzame energiebronnen." },
+    { num: 14, href: "/tools/verordening-medische-hulpmiddelen", title: "Medische hulpmiddelen (EU) 2017/745", sub: "Conformiteitseisen voor medische apparatuur." },
+    { num: 15, href: "/tools/bouwproductenverordening", title: "Bouwproductenverordening (EU) 305/2011", sub: "Prestatieverklaringen voor bouwmaterialen." },
+    { num: 16, href: "/tools/richtlijn-elektronisch-factureren", title: "E-factureringsrichtlijn (EU) 2014/55", sub: "Verplichte e-facturering bij overheidsopdrachten." },
+    { num: 17, href: "/tools/seveso-richtlijn", title: "Seveso III-richtlijn (EU) 2012/18", sub: "Veiligheidsvoorschriften bij gevaarlijke stoffen." },
+    { num: 18, href: "/tools/drinkwaterrichtlijn", title: "Drinkwaterrichtlijn (EU) 2020/2184", sub: "Kwaliteitsnormen voor drinkwatervoorziening." },
+  ];
 
   return (
     <>
@@ -55,7 +78,7 @@ const Navigation: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <span className={`text-xl font-bold transition-colors duration-300 ${
                   isScrolled ? 'text-gray-900' : 'text-gray-900 drop-shadow-sm'
-                }`}>Tenderforce</span>
+                }`}>Sectorale Wetgeving</span>
                 <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium transition-colors duration-300 ${
                   isScrolled 
                     ? 'bg-orange-100 text-orange-800 border border-orange-200' 
@@ -182,13 +205,13 @@ const Navigation: React.FC = () => {
                   href="/over-tenderforce" 
                   className="block text-lg font-medium text-gray-700 hover:text-blue-600 transition-colors py-2"
                 >
-                  Over Tenderforce
+                  Over deze tool
                 </a>
                 <a 
                   href="/prijzen" 
                   className="block text-lg font-medium text-gray-700 hover:text-blue-600 transition-colors py-2"
                 >
-                  Prijzen
+                  Partners
                 </a>
                 <a 
                   href="/support" 
@@ -206,7 +229,7 @@ const Navigation: React.FC = () => {
                 {/* Tools Section - Mobile */}
                 <div className="space-y-3">
                   <span className="block text-sm font-semibold text-gray-500 uppercase tracking-wider py-1">
-                    JOUW AANBESTEDINGSTOOLS
+                    BESCHIKBARE SECTORALE WETGEVING
                   </span>
                   <div className="space-y-2">
                     <a 
@@ -216,23 +239,23 @@ const Navigation: React.FC = () => {
                       <div className="relative">
                         <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">1</div>
                         <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 84.38 75" 
-                            fill="none" 
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                             className="mr-3 text-gray-400 group-hover:text-blue-500"
                           >
-                            <path 
-                              d="M73.44,7.81h-7.95c-.75-4.43-4.6-7.81-9.23-7.81h-28.12c-5.17,0-9.38,4.2-9.38,9.38v3.12c0,5.17,4.2,9.38,9.38,9.38h28.12c4.64,0,8.48-3.39,9.23-7.81h7.95c2.59,0,4.69,2.1,4.69,4.69v12.5c0,2.56-2.06,4.63-4.61,4.68l.21-.21c1.21-1.23,1.19-3.21-.04-4.42-1.23-1.21-3.21-1.19-4.42.04l-3.69,3.76c-.43-4.77-4.45-8.53-9.33-8.53h-28.12c-4.64,0-8.49,3.39-9.23,7.83-.05,0-.09-.02-.14-.02h-7.81c-6.03,0-10.94,4.91-10.94,10.94v12.5c0,6.03,4.91,10.94,10.94,10.94h1.28l-.65.66c-1.21,1.23-1.19,3.21.04,4.42.61.6,1.4.89,2.19.89s1.62-.31,2.23-.94l3.78-3.85c1.56,3,4.7,5.07,8.32,5.07h28.12c5.17,0,9.38-4.2,9.38-9.38v-3.12c0-5.17-4.2-9.38-9.38-9.38h-28.12c-4.6,0-8.43,3.33-9.22,7.71l-3.03-2.98c-1.23-1.21-3.21-1.19-4.42.04-1.21,1.23-1.19,3.21.04,4.42l.19.18h-.75c-2.59,0-4.69-2.1-4.69-4.69v-12.5c0-2.59,2.1-4.69,4.69-4.69h7.81s.09-.01.14-.02c.74,4.43,4.59,7.83,9.23,7.83h28.12c3.85,0,7.16-2.33,8.6-5.65l4.57,4.48c.61.6,1.4.89,2.19.89s1.62-.31,2.23-.94c1.21-1.23,1.19-3.21-.04-4.42l-.63-.62h.27c6.03,0,10.94-4.91,10.94-10.94v-12.5c0-6.03-4.91-10.94-10.94-10.94h0ZM59.38,12.5c0,1.72-1.4,3.12-3.12,3.12h-28.12c-1.72,0-3.12-1.4-3.12-3.12v-3.12c0-1.72,1.4-3.12,3.12-3.12h28.12c1.72,0,3.12,1.4,3.12,3.12v3.12ZM25,62.5c0-1.72,1.4-3.12,3.12-3.12h28.12c1.72,0,3.12,1.4,3.12,3.12v3.12c0,1.72-1.4,3.12-3.12,3.12h-28.12c-1.72,0-3.12-1.4-3.12-3.12v-3.12ZM59.38,39.06c0,1.72-1.4,3.12-3.12,3.12h-28.12c-1.72,0-3.12-1.4-3.12-3.12v-3.12c0-1.72,1.4-3.12,3.12-3.12h28.12c1.72,0,3.12,1.4,3.12,3.12v3.12Z" 
-                              fill="currentColor"
-                            />
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
                           </svg>
-                          Stappenslang
+                          Energie-efficiëntierichtlijn (EU) 2023/1791
                         </div>
                         <p className="text-sm text-gray-500 mt-1 ml-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 max-h-0 group-hover:max-h-10 overflow-hidden">
-                          Bepaal welke stappen je aanbesteding moet nemen.
+                          Energie-efficiëntie en besparingsdoelen.
                         </p>
                       </div>
                     </a>
@@ -243,10 +266,22 @@ const Navigation: React.FC = () => {
                       <div className="relative">
                         <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">2</div>
                         <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-3 text-gray-400 group-hover:text-blue-500"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="currentColor"/></svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Aanbestedingsplicht check</h4>
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="mr-3 text-gray-400 group-hover:text-blue-500"
+                          >
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
+                          </svg>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Uitvoeringsverordening (EU) 2025/1178</h4>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check of je aanbestedingsplichtig bent.</p>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Veerkrachtcriteria voor nettonultechnologieën.</p>
                       </div>
                     </a>
                     <a 
@@ -256,34 +291,22 @@ const Navigation: React.FC = () => {
                       <div className="relative">
                         <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">3</div>
                         <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 84.38 84.38" 
-                            fill="none" 
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                             className="mr-3 text-gray-400 group-hover:text-blue-500"
                           >
-                            <path 
-                              d="M9.38,84.37h45c.24,0,.48-.04.71-.09.05-.01.1-.03.15-.05.19-.05.36-.12.54-.21.02-.01.05-.02.08-.03l10.75-5.77c.64-.34,1.15-.91,1.42-1.59l15.79-39.12c1.61-4-.33-8.55-4.32-10.17l-5.8-2.34c-1.94-.78-4.06-.76-5.98.05-.78.33-1.46.8-2.09,1.35v-12.36c0-5.17-4.2-9.38-9.38-9.38h-3.12v-1.56c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v1.56h-10.94v-1.56c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v1.56h-10.94v-1.56c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v1.56h-3.12C4.2,4.69,0,8.89,0,14.06v60.94c0,5.17,4.2,9.38,9.38,9.38h0ZM6.25,75V28.12h53.13v11.49l-11.64,28.85c-.27.68-.3,1.43-.08,2.12l2.42,7.54H9.38c-1.72,0-3.12-1.4-3.12-3.12h0ZM62.65,73.26l-6.45,3.46-2.24-6.97,11.27-27.93,8.7,3.51-11.27,27.93h0ZM69.32,31.68c.21-.52.62-.76.84-.85.23-.09.68-.22,1.2,0l5.8,2.34c.8.32,1.19,1.23.87,2.04l-1.75,4.35-8.7-3.51,1.75-4.35h0ZM9.38,10.93h3.12v1.56c0,1.73,1.4,3.12,3.12,3.12s3.12-1.4,3.12-3.12v-1.56h10.94v1.56c0,1.73,1.4,3.12,3.12,3.12s3.12-1.4,3.12-3.12v-1.56h10.94v1.56c0,1.73,1.4,3.12,3.12,3.12s3.12-1.4,3.12-3.12v-1.56h3.12c1.72,0,3.12,1.4,3.12,3.12v7.81H6.25v-7.81c0-1.72,1.4-3.12,3.12-3.12h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M17.19,42.18h31.25c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-31.25c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M17.19,56.24h31.25c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-31.25c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M40.63,64.06h-23.44c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12h23.44c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12Z" 
-                              fill="currentColor"
-                            />
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
                           </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Opdrachtramer</h4>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Kaderrichtlijn afvalstoffen (EU) 2008/98</h4>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Raam de grootte van je opdracht.</p>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Circulaire inkoopcriteria en afvalpreventie.</p>
                       </div>
                     </a>
                     <a 
@@ -293,46 +316,22 @@ const Navigation: React.FC = () => {
                       <div className="relative">
                         <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">4</div>
                         <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 65.62 84.38" 
-                            fill="none" 
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                             className="mr-3 text-gray-400 group-hover:text-blue-500"
                           >
-                            <path 
-                              d="M9.38,84.38h46.87c5.17,0,9.38-4.2,9.38-9.38V20.31c0-5.17-4.2-9.38-9.38-9.38h-6.25v-1.56c0-1.73-1.4-3.12-3.12-3.12h-5.22c-1.29-3.64-4.77-6.25-8.84-6.25s-7.55,2.61-8.84,6.25h-5.22c-1.73,0-3.12,1.4-3.12,3.12v1.56h-6.25C4.2,10.94,0,15.14,0,20.31v54.69c0,5.17,4.2,9.38,9.38,9.38ZM21.88,12.5h4.69c1.73,0,3.12-1.4,3.12-3.12s1.4-3.12,3.12-3.12,3.12,1.4,3.12,3.12,1.4,3.12,3.12,3.12h4.69v3.12h-21.88v-3.12ZM6.25,20.31c0-1.72,1.4-3.12,3.12-3.12h6.25v1.56c0,1.73,1.4,3.12,3.12,3.12h28.12c1.73,0,3.12-1.4,3.12-3.12v-1.56h6.25c1.72,0,3.12,1.4,3.12,3.12v54.69c0,1.72-1.4,3.12-3.12,3.12H9.38c-1.72,0-3.12-1.4-3.12-3.12V20.31Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M16.22,38.66c.61.61,1.41.91,2.21.91s1.6-.3,2.21-.91l5.52-5.52c1.22-1.22,1.22-3.2,0-4.42s-3.2-1.22-4.42,0l-3.32,3.31-1.11-1.11c-1.22-1.22-3.2-1.22-4.42,0s-1.22,3.2,0,4.42l3.32,3.32h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M16.22,54.29c.61.61,1.41.91,2.21.91s1.6-.3,2.21-.91l5.52-5.52c1.22-1.22,1.22-3.2,0-4.42s-3.2-1.22-4.42,0l-3.32,3.31-1.11-1.11c-1.22-1.22-3.2-1.22-4.42,0s-1.22,3.2,0,4.42l3.32,3.32h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M16.22,69.91c.61.61,1.41.91,2.21.91s1.6-.3,2.21-.91l5.52-5.52c1.22-1.22,1.22-3.2,0-4.42s-3.2-1.22-4.42,0l-3.32,3.31-1.11-1.11c-1.22-1.22-3.2-1.22-4.42,0s-1.22,3.2,0,4.42l3.32,3.32h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M34.38,37.5h17.19c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-17.19c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M34.38,53.13h17.19c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-17.19c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M34.38,68.75h17.19c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-17.19c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
                           </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Sectorale check</h4>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Richtlijn schone voertuigen (EU) 2019/1161</h4>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check welke sectorale wetgeving van toepassing is.</p>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Minimumpercentages schone voertuigen bij inkoop.</p>
                       </div>
                     </a>
                     <a 
@@ -342,22 +341,22 @@ const Navigation: React.FC = () => {
                       <div className="relative">
                         <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">5</div>
                         <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 84.38 84.38" 
-                            fill="none" 
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                             className="mr-3 text-gray-400 group-hover:text-blue-500"
                           >
-                            <path 
-                              d="M75,65.63v6.25c0,6.89-5.61,12.5-12.5,12.5h-40.63c-6.89,0-12.5-5.61-12.5-12.5v-59.38c0-6.89,5.61-12.5,12.5-12.5h25c1.73,0,3.12,1.4,3.12,3.12s-1.4,3.12-3.12,3.12h-25c-3.45,0-6.25,2.8-6.25,6.25v59.38c0,3.45,2.8,6.25,6.25,6.25h40.63c3.45,0,6.25-2.8,6.25-6.25v-6.25c0-1.73,1.4-3.12,3.12-3.12s3.12,1.4,3.12,3.12ZM82.5,40.63c1.03,0,1.88-.85,1.88-1.88v-3.75c0-1.03-.85-1.88-1.88-1.88h-21.88v-6.25c0-1.03-.85-1.88-1.88-1.88h-3.75c-1.03,0-1.88.85-1.88,1.88v6.25h-21.88c-1.03,0-1.88.85-1.88,1.88v3.75c0,1.03.85,1.88,1.88,1.88h21.88v6.25c0,1.03.85,1.88,1.88,1.88h3.75c1.03,0,1.88-.85,1.88-1.88v-6.25h21.88Z" 
-                              fill="currentColor"
-                            />
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
                           </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Gemengde opdracht kwalificatie</h4>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Subsidieverordening (EU) 2022/2560</h4>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check het drempelbedrag van je gemengde opdracht.</p>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Meldingsplicht bij buitenlandse financiële bijdragen.</p>
                       </div>
                     </a>
                     <a 
@@ -392,9 +391,9 @@ const Navigation: React.FC = () => {
                               fill="currentColor"
                             />
                           </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Gunningsbriefbouwer</h4>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Taxonomieverordening (EU) 2020/852</h4>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Stel je gunningsbrief op.</p>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Duurzaamheidscriteria voor economische activiteiten.</p>
                       </div>
                     </a>
                     <a 
@@ -404,34 +403,72 @@ const Navigation: React.FC = () => {
                       <div className="relative">
                         <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">7</div>
                         <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 65.62 84.38" 
-                            fill="none" 
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                             className="mr-3 text-gray-400 group-hover:text-blue-500"
                           >
-                            <path 
-                              d="M9.38,84.38h46.87c5.17,0,9.38-4.2,9.38-9.38V20.31c0-5.17-4.2-9.38-9.38-9.38h-6.25v-1.56c0-1.73-1.4-3.12-3.12-3.12h-5.22c-1.29-3.64-4.77-6.25-8.84-6.25s-7.55,2.61-8.84,6.25h-5.22c-1.73,0-3.12,1.4-3.12,3.12v1.56h-6.25C4.2,10.94,0,15.14,0,20.31v54.69c0,5.17,4.2,9.38,9.38,9.38ZM21.88,12.5h4.69c1.73,0,3.12-1.4,3.12-3.12s1.4-3.12,3.12-3.12,3.12,1.4,3.12,3.12,1.4,3.12,3.12,3.12h4.69v3.12h-21.88v-3.12ZM6.25,20.31c0-1.72,1.4-3.12,3.12-3.12h6.25v1.56c0,1.73,1.4,3.12,3.12,3.12h28.12c1.73,0,3.12-1.4,3.12-3.12v-1.56h6.25c1.72,0,3.12,1.4,3.12,3.12v54.69c0,1.72-1.4,3.12-3.12,3.12H9.38c-1.72,0-3.12-1.4-3.12-3.12V20.31Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M32.81,53.13c1.73,0,3.12-1.4,3.12-3.12v-12.5c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v12.5c0,1.73,1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M35.94,59.38c0,4.17-6.25,4.17-6.25,0s6.25-4.17,6.25,0" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M32.81,71.88c12.92,0,23.44-10.52,23.44-23.44s-10.52-23.44-23.44-23.44-23.44,10.52-23.44,23.44,10.52,23.44,23.44,23.44ZM32.81,31.25c9.48,0,17.19,7.71,17.19,17.19s-7.71,17.19-17.19,17.19-17.19-7.71-17.19-17.19,7.71-17.19,17.19-17.19Z" 
-                              fill="currentColor"
-                            />
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
                           </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Wijzigingscheck</h4>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Cyberbeveiligingsverordening (EU) 2019/881</h4>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check of er sprake is van een wezenlijke wijziging.</p>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Certificeringskaders voor ICT-producten en -diensten.</p>
+                      </div>
+                    </a>
+                    <a
+                      href="/tools/toegankelijkheidsrichtlijn"
+                      className="block group border-b border-gray-100 hover:border-blue-200 pb-2"
+                    >
+                      <div className="relative">
+                        <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">8</div>
+                        <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="mr-3 text-gray-400 group-hover:text-blue-500"
+                          >
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
+                          </svg>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Toegankelijkheidsrichtlijn (EU) 2019/882</h4>
+                        </div>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Toegankelijkheidseisen voor producten en diensten.</p>
+                      </div>
+                    </a>
+                    <a
+                      href="/tools/due-diligence-richtlijn"
+                      className="block group border-b border-gray-100 hover:border-blue-200 pb-2"
+                    >
+                      <div className="relative">
+                        <div className="absolute top-0 right-0 text-2xl font-bold text-gray-300 opacity-30 pointer-events-none">9</div>
+                        <div className="flex items-center text-lg font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 65.62 84.37"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="mr-3 text-gray-400 group-hover:text-blue-500"
+                          >
+                            <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                            <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                            <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                            <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
+                          </svg>
+                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Due diligence-richtlijn (EU) 2024/1760</h4>
+                        </div>
+                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Zorgplicht in de waardeketen bij overheidsopdrachten.</p>
                       </div>
                     </a>
                   </div>
@@ -496,32 +533,32 @@ const Navigation: React.FC = () => {
                 <div>
                   <h3 className={`text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 transition-all duration-400 ease-out ${
                     isMenuOpen ? 'opacity-100 translate-y-0 delay-300' : 'opacity-0 translate-y-1'
-                  }`}>Slimmer aanbesteden</h3>
+                  }`}>Voorkom nalevingsrisico's</h3>
                   <div className={`grid grid-cols-5 gap-4 transition-all duration-500 ease-out ${
                     isMenuOpen ? 'opacity-100 translate-y-0 delay-400' : 'opacity-0 translate-y-2'
                   }`}>
                     <a href="/" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200 button-image-overlay button-start-image">
+                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors ring-2 ring-inset ring-gray-400/50 hover:ring-blue-400 button-image-overlay button-start-image">
                         <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Start</h4>
                       </div>
                     </a>
                     <a href="/over-tenderforce" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200 button-image-overlay button-tenderforce-image">
-                        <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Over Tenderforce</h4>
+                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors ring-2 ring-inset ring-gray-400/50 hover:ring-blue-400 button-image-overlay button-tenderforce-image">
+                        <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Over deze tool</h4>
                       </div>
                     </a>
                     <a href="/prijzen" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200 button-image-overlay button-prijzen-image">
-                        <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Prijzen</h4>
+                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors ring-2 ring-inset ring-gray-400/50 hover:ring-blue-400 button-image-overlay button-prijzen-image">
+                        <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Partners</h4>
                       </div>
                     </a>
                     <a href="/support" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200 button-image-overlay button-support-image">
+                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors ring-2 ring-inset ring-gray-400/50 hover:ring-blue-400 button-image-overlay button-support-image">
                         <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Support</h4>
                       </div>
                     </a>
                     <a href="/kennisbank" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200 button-image-overlay button-kennisbank-image">
+                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors ring-2 ring-inset ring-gray-400/50 hover:ring-blue-400 button-image-overlay button-kennisbank-image">
                         <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Kennisbank</h4>
                       </div>
                     </a>
@@ -530,220 +567,58 @@ const Navigation: React.FC = () => {
 
                 {/* Tools - Bottom Section */}
                 <div>
-                  <h3 className={`text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4 transition-all duration-400 ease-out ${
+                  <div className={`flex items-center justify-between mb-4 transition-all duration-400 ease-out ${
                     isMenuOpen ? 'opacity-100 translate-y-0 delay-400' : 'opacity-0 translate-y-1'
-                  }`}>Jouw Aanbestedingstools</h3>
+                  }`}>
+                    <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Beschikbare sectorale wetgeving</h3>
+                    <div className="flex items-center space-x-3">
+                      <span className="text-sm text-gray-400">{toolsPage * 9 + 1}–{Math.min((toolsPage + 1) * 9, sectoraleItems.length)} van {sectoraleItems.length}</span>
+                      <button
+                        onClick={() => setToolsPage(p => Math.max(0, p - 1))}
+                        disabled={toolsPage === 0}
+                        className={`p-1 rounded transition-colors ${toolsPage === 0 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:text-blue-600 hover:bg-blue-50'}`}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                      <button
+                        onClick={() => setToolsPage(p => Math.min(Math.ceil(sectoraleItems.length / 9) - 1, p + 1))}
+                        disabled={toolsPage >= Math.ceil(sectoraleItems.length / 9) - 1}
+                        className={`p-1 rounded transition-colors ${toolsPage >= Math.ceil(sectoraleItems.length / 9) - 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:text-blue-600 hover:bg-blue-50'}`}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                   <div className={`grid grid-cols-3 gap-4 transition-all duration-500 ease-out ${
                     isMenuOpen ? 'opacity-100 translate-y-0 delay-500' : 'opacity-0 translate-y-2'
                   }`}>
-                    <a href="/tools/stappenslang" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">1</div>
-                        <div className="flex items-center mb-2">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 84.38 75" 
-                            fill="none" 
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="mr-3 text-gray-400 group-hover:text-blue-500"
-                          >
-                            <path 
-                              d="M73.44,7.81h-7.95c-.75-4.43-4.6-7.81-9.23-7.81h-28.12c-5.17,0-9.38,4.2-9.38,9.38v3.12c0,5.17,4.2,9.38,9.38,9.38h28.12c4.64,0,8.48-3.39,9.23-7.81h7.95c2.59,0,4.69,2.1,4.69,4.69v12.5c0,2.56-2.06,4.63-4.61,4.68l.21-.21c1.21-1.23,1.19-3.21-.04-4.42-1.23-1.21-3.21-1.19-4.42.04l-3.69,3.76c-.43-4.77-4.45-8.53-9.33-8.53h-28.12c-4.64,0-8.49,3.39-9.23,7.83-.05,0-.09-.02-.14-.02h-7.81c-6.03,0-10.94,4.91-10.94,10.94v12.5c0,6.03,4.91,10.94,10.94,10.94h1.28l-.65.66c-1.21,1.23-1.19,3.21.04,4.42.61.6,1.4.89,2.19.89s1.62-.31,2.23-.94l3.78-3.85c1.56,3,4.7,5.07,8.32,5.07h28.12c5.17,0,9.38-4.2,9.38-9.38v-3.12c0-5.17-4.2-9.38-9.38-9.38h-28.12c-4.6,0-8.43,3.33-9.22,7.71l-3.03-2.98c-1.23-1.21-3.21-1.19-4.42.04-1.21,1.23-1.19,3.21.04,4.42l.19.18h-.75c-2.59,0-4.69-2.1-4.69-4.69v-12.5c0-2.59,2.1-4.69,4.69-4.69h7.81s.09-.01.14-.02c.74,4.43,4.59,7.83,9.23,7.83h28.12c3.85,0,7.16-2.33,8.6-5.65l4.57,4.48c.61.6,1.4.89,2.19.89s1.62-.31,2.23-.94c1.21-1.23,1.19-3.21-.04-4.42l-.63-.62h.27c6.03,0,10.94-4.91,10.94-10.94v-12.5c0-6.03-4.91-10.94-10.94-10.94h0ZM59.38,12.5c0,1.72-1.4,3.12-3.12,3.12h-28.12c-1.72,0-3.12-1.4-3.12-3.12v-3.12c0-1.72,1.4-3.12,3.12-3.12h28.12c1.72,0,3.12,1.4,3.12,3.12v3.12ZM25,62.5c0-1.72,1.4-3.12,3.12-3.12h28.12c1.72,0,3.12,1.4,3.12,3.12v3.12c0,1.72-1.4,3.12-3.12,3.12h-28.12c-1.72,0-3.12-1.4-3.12-3.12v-3.12ZM59.38,39.06c0,1.72-1.4,3.12-3.12,3.12h-28.12c-1.72,0-3.12-1.4-3.12-3.12v-3.12c0-1.72,1.4-3.12,3.12-3.12h28.12c1.72,0,3.12,1.4,3.12,3.12v3.12Z" 
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Stappenslang</h4>
+                    {sectoraleItems.slice(toolsPage * 9, toolsPage * 9 + 9).map((item) => (
+                      <a href={item.href} className="block group" key={item.num}>
+                        <div className={`relative p-5 bg-gray-50 rounded-xl hover:bg-blue-50 transition-all duration-200 hover:shadow-sm ${item.available ? 'ring-2 ring-inset ring-gray-400/50 hover:ring-blue-400' : 'border border-transparent hover:border-blue-200'}`}>
+                          <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">{item.num}</div>
+                          <div className="flex items-center mb-2">
+                            {item.available ? (
+                              <svg width="20" height="20" viewBox="0 0 65.62 84.37" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-3 flex-shrink-0 text-gray-400 group-hover:text-blue-500">
+                                <path d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" fill="currentColor"/>
+                                <path d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" fill="currentColor"/>
+                                <path d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" fill="currentColor"/>
+                                <path d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" fill="currentColor"/>
+                              </svg>
+                            ) : (
+                              <svg width="18" height="18" viewBox="13 10 74 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-3 flex-shrink-0 text-gray-400 group-hover:text-blue-500 self-center">
+                                <path d="m78.941 79.5h-4.3516v-11.82c0-4.8828-2.5391-9.4766-6.7891-12.297l-7.1758-4.7578c-0.32031-0.21094-0.38672-0.45703-0.38672-0.625s0.066407-0.41406 0.38672-0.625l7.1719-4.7578c4.25-2.8164 6.7891-7.4141 6.7891-12.297v-11.82h4.3516c1.3828 0 2.5-1.1172 2.5-2.5s-1.1172-2.5-2.5-2.5h-57.879c-1.3828 0-2.5 1.1172-2.5 2.5s1.1172 2.5 2.5 2.5h5.043v11.82c0 4.8828 2.5391 9.4766 6.7891 12.297l7.1758 4.7578c0.32031 0.21094 0.38672 0.45703 0.38672 0.625s-0.066406 0.41406-0.38672 0.625l-7.1719 4.7578c-4.25 2.8164-6.7891 7.4141-6.7891 12.297v11.82h-5.043c-1.3828 0-2.5 1.1172-2.5 2.5s1.1172 2.5 2.5 2.5h57.883c1.3828 0 2.5-1.1172 2.5-2.5s-1.1172-2.5-2.5-2.5zm-47.84-11.82c0-3.2031 1.7031-6.2383 4.5508-8.125l7.1719-4.7578c1.6445-1.0898 2.625-2.8828 2.625-4.7969s-0.98047-3.707-2.625-4.7969l-7.1758-4.7578c-2.8477-1.8867-4.5508-4.9258-4.5508-8.125v-11.82h38.484v11.82c0 3.1992-1.7031 6.2383-4.5508 8.125l-7.1719 4.7578c-1.6445 1.0898-2.625 2.8828-2.625 4.7969s0.98047 3.707 2.625 4.7969l7.1758 4.7578c2.8516 1.8906 4.5508 4.9258 4.5508 8.125v11.82h-38.484zm33.281-0.003907v6.6172h-28.07v-6.6172c0-1.4492 0.82812-2.8672 2.2188-3.7891l7.1758-4.7539c2.3555-1.5625 3.9922-3.9062 4.6406-6.5508 0.64844 2.6445 2.2852 4.9883 4.6406 6.5508l7.1719 4.7539c1.3906 0.92188 2.2188 2.3359 2.2188 3.7891zm-18.68-26.809-7.1719-4.7539c-1.3906-0.92188-2.2227-2.3398-2.2227-3.7891v-0.81641h28.07v0.81641c0 1.4492-0.82812 2.8672-2.2188 3.7891l-7.1758 4.7539c-2.3555 1.5625-3.9922 3.9062-4.6406 6.5508-0.64844-2.6445-2.2852-4.9883-4.6406-6.5508z" fill="currentColor"/>
+                              </svg>
+                            )}
+                            <h4 className={`text-lg font-medium group-hover:text-blue-600 ${item.available ? 'text-gray-900' : 'text-gray-400'}`}>{item.title}</h4>
+                          </div>
+                          <p className="text-sm text-gray-600 group-hover:text-gray-700">{item.sub}</p>
                         </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Bepaal welke stappen je aanbesteding moet nemen.</p>
-                      </div>
-                    </a>
-                    
-                    <a href="/tools/aanbestedingsplicht-check" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">2</div>
-                        <div className="flex items-center mb-2">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-3 text-gray-400 group-hover:text-blue-500"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="currentColor"/></svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Aanbestedingsplicht check</h4>
-                        </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check of je aanbestedingsplichtig bent.</p>
-                      </div>
-                    </a>
-                    
-                    <a href="/tools/opdrachtramer" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">3</div>
-                        <div className="flex items-center mb-2">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 84.38 84.38" 
-                            fill="none" 
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="mr-3 text-gray-400 group-hover:text-blue-500"
-                          >
-                            <path 
-                              d="M9.38,84.37h45c.24,0,.48-.04.71-.09.05-.01.1-.03.15-.05.19-.05.36-.12.54-.21.02-.01.05-.02.08-.03l10.75-5.77c.64-.34,1.15-.91,1.42-1.59l15.79-39.12c1.61-4-.33-8.55-4.32-10.17l-5.8-2.34c-1.94-.78-4.06-.76-5.98.05-.78.33-1.46.8-2.09,1.35v-12.36c0-5.17-4.2-9.38-9.38-9.38h-3.12v-1.56c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v1.56h-10.94v-1.56c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v1.56h-10.94v-1.56c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v1.56h-3.12C4.2,4.69,0,8.89,0,14.06v60.94c0,5.17,4.2,9.38,9.38,9.38h0ZM6.25,75V28.12h53.13v11.49l-11.64,28.85c-.27.68-.3,1.43-.08,2.12l2.42,7.54H9.38c-1.72,0-3.12-1.4-3.12-3.12h0ZM62.65,73.26l-6.45,3.46-2.24-6.97,11.27-27.93,8.7,3.51-11.27,27.93h0ZM69.32,31.68c.21-.52.62-.76.84-.85.23-.09.68-.22,1.2,0l5.8,2.34c.8.32,1.19,1.23.87,2.04l-1.75,4.35-8.7-3.51,1.75-4.35h0ZM9.38,10.93h3.12v1.56c0,1.73,1.4,3.12,3.12,3.12s3.12-1.4,3.12-3.12v-1.56h10.94v1.56c0,1.73,1.4,3.12,3.12,3.12s3.12-1.4,3.12-3.12v-1.56h10.94v1.56c0,1.73,1.4,3.12,3.12,3.12s3.12-1.4,3.12-3.12v-1.56h3.12c1.72,0,3.12,1.4,3.12,3.12v7.81H6.25v-7.81c0-1.72,1.4-3.12,3.12-3.12h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M17.19,42.18h31.25c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-31.25c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M17.19,56.24h31.25c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-31.25c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M40.63,64.06h-23.44c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12h23.44c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12Z" 
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Opdrachtramer</h4>
-                        </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Raam de grootte van je opdracht.</p>
-                      </div>
-                    </a>
-                    
-                    <a href="/tools/sectorale-verplichtingencheck" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">4</div>
-                        <div className="flex items-center mb-2">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 65.62 84.38" 
-                            fill="none" 
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="mr-3 text-gray-400 group-hover:text-blue-500"
-                          >
-                            <path 
-                              d="M9.38,84.38h46.87c5.17,0,9.38-4.2,9.38-9.38V20.31c0-5.17-4.2-9.38-9.38-9.38h-6.25v-1.56c0-1.73-1.4-3.12-3.12-3.12h-5.22c-1.29-3.64-4.77-6.25-8.84-6.25s-7.55,2.61-8.84,6.25h-5.22c-1.73,0-3.12,1.4-3.12,3.12v1.56h-6.25C4.2,10.94,0,15.14,0,20.31v54.69c0,5.17,4.2,9.38,9.38,9.38ZM21.88,12.5h4.69c1.73,0,3.12-1.4,3.12-3.12s1.4-3.12,3.12-3.12,3.12,1.4,3.12,3.12,1.4,3.12,3.12,3.12h4.69v3.12h-21.88v-3.12ZM6.25,20.31c0-1.72,1.4-3.12,3.12-3.12h6.25v1.56c0,1.73,1.4,3.12,3.12,3.12h28.12c1.73,0,3.12-1.4,3.12-3.12v-1.56h6.25c1.72,0,3.12,1.4,3.12,3.12v54.69c0,1.72-1.4,3.12-3.12,3.12H9.38c-1.72,0-3.12-1.4-3.12-3.12V20.31Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M16.22,38.66c.61.61,1.41.91,2.21.91s1.6-.3,2.21-.91l5.52-5.52c1.22-1.22,1.22-3.2,0-4.42s-3.2-1.22-4.42,0l-3.32,3.31-1.11-1.11c-1.22-1.22-3.2-1.22-4.42,0s-1.22,3.2,0,4.42l3.32,3.32h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M16.22,54.29c.61.61,1.41.91,2.21.91s1.6-.3,2.21-.91l5.52-5.52c1.22-1.22,1.22-3.2,0-4.42s-3.2-1.22-4.42,0l-3.32,3.31-1.11-1.11c-1.22-1.22-3.2-1.22-4.42,0s-1.22,3.2,0,4.42l3.32,3.32h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M16.22,69.91c.61.61,1.41.91,2.21.91s1.6-.3,2.21-.91l5.52-5.52c1.22-1.22,1.22-3.2,0-4.42s-3.2-1.22-4.42,0l-3.32,3.31-1.11-1.11c-1.22-1.22-3.2-1.22-4.42,0s-1.22,3.2,0,4.42l3.32,3.32h0Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M34.38,37.5h17.19c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-17.19c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M34.38,53.13h17.19c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-17.19c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M34.38,68.75h17.19c1.73,0,3.12-1.4,3.12-3.12s-1.4-3.12-3.12-3.12h-17.19c-1.73,0-3.12,1.4-3.12,3.12s1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Sectorale check</h4>
-                        </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check welke sectorale wetgeving van toepassing is.</p>
-                      </div>
-                    </a>
-                    
-                    <a href="/tools/gemengde-opdracht-kwalificatie" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">5</div>
-                        <div className="flex items-center mb-2">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 84.38 84.38" 
-                            fill="none" 
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="mr-3 text-gray-400 group-hover:text-blue-500"
-                          >
-                            <path 
-                              d="M75,65.63v6.25c0,6.89-5.61,12.5-12.5,12.5h-40.63c-6.89,0-12.5-5.61-12.5-12.5v-59.38c0-6.89,5.61-12.5,12.5-12.5h25c1.73,0,3.12,1.4,3.12,3.12s-1.4,3.12-3.12,3.12h-25c-3.45,0-6.25,2.8-6.25,6.25v59.38c0,3.45,2.8,6.25,6.25,6.25h40.63c3.45,0,6.25-2.8,6.25-6.25v-6.25c0-1.73,1.4-3.12,3.12-3.12s3.12,1.4,3.12,3.12ZM82.5,40.63c1.03,0,1.88-.85,1.88-1.88v-3.75c0-1.03-.85-1.88-1.88-1.88h-21.88v-6.25c0-1.03-.85-1.88-1.88-1.88h-3.75c-1.03,0-1.88.85-1.88,1.88v6.25h-21.88c-1.03,0-1.88.85-1.88,1.88v3.75c0,1.03.85,1.88,1.88,1.88h21.88v6.25c0,1.03.85,1.88,1.88,1.88h3.75c1.03,0,1.88-.85,1.88-1.88v-6.25h21.88Z" 
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Gemengde opdracht kwalificatie</h4>
-                        </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check het drempelbedrag van je gemengde opdracht.</p>
-                      </div>
-                    </a>
-                    
-                    <a href="/tools/gunningsbriefbouwer" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">6</div>
-                        <div className="flex items-center mb-2">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 65.62 84.37" 
-                            fill="none" 
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="mr-3 text-gray-400 group-hover:text-blue-500"
-                          >
-                            <path 
-                              d="M12.5,84.37h40.63c6.89,0,12.5-5.61,12.5-12.5V21.87c0-.83-.33-1.62-.91-2.21L45.96.91c-.59-.59-1.38-.91-2.21-.91H12.5C5.61,0,0,5.61,0,12.5v59.37c0,6.89,5.61,12.5,12.5,12.5h0ZM46.87,10.67l8.08,8.08h-8.08v-8.08ZM6.25,12.5c0-3.45,2.8-6.25,6.25-6.25h28.12v15.62c0,1.73,1.4,3.13,3.12,3.13h15.62v46.88c0,3.45-2.8,6.25-6.25,6.25H12.5c-3.45,0-6.25-2.8-6.25-6.25V12.5Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M27.17,61.26c-1.08,0-2.12-.63-2.62-1.58l-2.26-4.47-.86-.41-5.92,12.56c-.18.36.14.77.54.68l5.92-1.13c.23-.05.41.05.5.23l2.89,5.24c.18.36.68.32.86-.05l5.96-12.65-4.11,1.36c-.32.14-.59.23-.9.23Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M50.12,67.36l-5.92-12.6-.86.41-2.26,4.47c-.5.99-1.49,1.58-2.62,1.58-.32,0-.63-.05-.9-.14l-4.11-1.36,5.96,12.65c.18.36.68.36.86.05l2.89-5.24c.09-.18.32-.27.5-.23l5.92,1.13c.41.05.72-.36.54-.72Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M39.54,58.86l2.35-4.61c.14-.23.32-.41.54-.54l4.61-2.35c.54-.27.77-.9.59-1.45l-1.58-4.92c-.09-.23-.09-.5,0-.77l1.58-4.92c.18-.59-.09-1.17-.59-1.45l-4.61-2.35c-.23-.14-.41-.32-.54-.54l-2.35-4.52c-.27-.54-.9-.77-1.45-.59l-4.92,1.58c-.23.09-.5.09-.77,0l-4.88-1.63c-.59-.18-1.17.09-1.45.63l-2.35,4.61c-.14.23-.32.41-.54.54l-4.61,2.35c-.54.27-.81.9-.59,1.45l1.58,4.92c.09.23.09.5,0,.77l-1.58,4.92c-.18.59.09,1.17.59,1.45l4.61,2.35c.23.14.41.32.54.54l2.35,4.61c.27.54.9.77,1.45.59l4.92-1.58c.23-.09.5-.09.77,0l4.92,1.58c.54.09,1.13-.14,1.4-.68ZM32.81,53.67c-4.97,0-8.99-4.02-8.99-8.99s4.02-8.99,8.99-8.99,8.99,4.02,8.99,8.99-4.02,8.99-8.99,8.99Z" 
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Gunningsbriefbouwer</h4>
-                        </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Stel je gunningsbrief op.</p>
-                      </div>
-                    </a>
-                    
-                    <a href="/tools/wezenlijke-wijzigingscheck" className="block group">
-                      <div className="relative p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border border-transparent hover:border-blue-200">
-                        <div className="absolute -bottom-2 right-2 text-8xl font-bold text-gray-300 opacity-15 pointer-events-none leading-none group-hover:text-blue-500">7</div>
-                        <div className="flex items-center mb-2">
-                          <svg 
-                            width="20" 
-                            height="20" 
-                            viewBox="0 0 65.62 84.38" 
-                            fill="none" 
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="mr-3 text-gray-400 group-hover:text-blue-500"
-                          >
-                            <path 
-                              d="M9.38,84.38h46.87c5.17,0,9.38-4.2,9.38-9.38V20.31c0-5.17-4.2-9.38-9.38-9.38h-6.25v-1.56c0-1.73-1.4-3.12-3.12-3.12h-5.22c-1.29-3.64-4.77-6.25-8.84-6.25s-7.55,2.61-8.84,6.25h-5.22c-1.73,0-3.12,1.4-3.12,3.12v1.56h-6.25C4.2,10.94,0,15.14,0,20.31v54.69c0,5.17,4.2,9.38,9.38,9.38ZM21.88,12.5h4.69c1.73,0,3.12-1.4,3.12-3.12s1.4-3.12,3.12-3.12,3.12,1.4,3.12,3.12,1.4,3.12,3.12,3.12h4.69v3.12h-21.88v-3.12ZM6.25,20.31c0-1.72,1.4-3.12,3.12-3.12h6.25v1.56c0,1.73,1.4,3.12,3.12,3.12h28.12c1.73,0,3.12-1.4,3.12-3.12v-1.56h6.25c1.72,0,3.12,1.4,3.12,3.12v54.69c0,1.72-1.4,3.12-3.12,3.12H9.38c-1.72,0-3.12-1.4-3.12-3.12V20.31Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M32.81,53.13c1.73,0,3.12-1.4,3.12-3.12v-12.5c0-1.73-1.4-3.12-3.12-3.12s-3.12,1.4-3.12,3.12v12.5c0,1.73,1.4,3.12,3.12,3.12Z" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M35.94,59.38c0,4.17-6.25,4.17-6.25,0s6.25-4.17,6.25,0" 
-                              fill="currentColor"
-                            />
-                            <path 
-                              d="M32.81,71.88c12.92,0,23.44-10.52,23.44-23.44s-10.52-23.44-23.44-23.44-23.44,10.52-23.44,23.44,10.52,23.44,23.44,23.44ZM32.81,31.25c9.48,0,17.19,7.71,17.19,17.19s-7.71,17.19-17.19,17.19-17.19-7.71-17.19-17.19,7.71-17.19,17.19-17.19Z" 
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <h4 className="text-lg font-medium text-gray-900 group-hover:text-blue-600">Wijzigingscheck</h4>
-                        </div>
-                        <p className="text-sm text-gray-600 group-hover:text-gray-700">Check of er sprake is van een wezenlijke wijziging.</p>
-                      </div>
-                    </a>
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>
